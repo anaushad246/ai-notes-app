@@ -1,0 +1,138 @@
+/* 1. Import any external fonts first. This is the correct place. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 2. Then, import the Tailwind CSS styles. */
+@import "tailwindcss";
+
+/* 3. Finally, import your own custom styles and variables. */
+/* @import "./styles/index.css"; */
+@layer base {
+  @import "./styles/index.css";
+}
+
+/* ... (your other styles) ... */
+
+/* --- Custom Scrollbar --- */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 3px;
+  opacity: 0.5;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+
+/* --- Enhanced Tiptap Editor Styles --- */
+.tiptap-editor {
+  flex-grow: 1;
+  /* <-- Change this */
+  display: flex;
+  /* <-- Add this */
+  flex-direction: column;
+  /* <-- Add this */
+  overflow-y: auto;
+  background: var(--card);
+  /* Match card background */
+  border-radius: 0 0 0.75rem 0.75rem;
+  /* Match card radius */
+  border: 1px solid var(--border);
+  border-top: none;
+  cursor: text;
+}
+
+.tiptap-editor .ProseMirror {
+  padding: 1rem 1.5rem;
+  min-height: 100%;
+  outline: none;
+  white-space: pre-wrap;
+}
+
+.tiptap-editor .ProseMirror:focus {
+  outline: none;
+}
+
+/* Tiptap Placeholder Style */
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  opacity: 0.6;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Basic styles for Tiptap elements */
+.tiptap-editor .ProseMirror>*+* {
+  margin-top: 0.75em;
+}
+
+.tiptap-editor .ProseMirror h1,
+.tiptap-editor .ProseMirror h2,
+.tiptap-editor .ProseMirror h3 {
+  line-height: 1.1;
+}
+
+.tiptap-editor .ProseMirror ul,
+.tiptap-editor .ProseMirror ol {
+  padding: 0 1rem;
+}
+
+.tiptap-editor .ProseMirror blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+/* --- Tiptap Table Styles --- */
+.tiptap-editor .ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.tiptap-editor .ProseMirror th,
+.tiptap-editor .ProseMirror td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  position: relative;
+}
+
+.tiptap-editor .ProseMirror th {
+  font-weight: bold;
+  background-color: var(--muted);
+  text-align: left;
+}
+
+/* Styles for table resizing handle */
+.tiptap-editor .ProseMirror .grip-column {
+  width: 10px;
+  background-color: var(--primary);
+  position: absolute;
+  top: 0;
+  right: -5px;
+  bottom: 0;
+  cursor: col-resize;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tiptap-editor .ProseMirror table:hover .grip-column {
+  opacity: 1;
+}
+
+.tiptap-editor-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}

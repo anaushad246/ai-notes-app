@@ -1,0 +1,95 @@
+@layer base {
+  :root {
+    /* Theme variables */
+    --background: #f3f4f6;
+    --foreground: #111827;
+    --card: #ffffff;
+    --card-foreground: #111827;
+    --primary: #7c3aed;
+    --primary-dark: #6d28d9;
+    --primary-foreground: #ffffff;
+    --muted: #f9fafb;
+    --muted-foreground: #6b7280;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #e5e7eb;
+    --input: #e5e7eb;
+  }
+
+  /* The new, polished Dark Mode */
+  .dark {
+    --background: #111827;
+    --foreground: #f3f4f6;
+    --card: #1f2937;
+    --card-foreground: #f3f4f6;
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --primary-foreground: #ffffff;
+    --muted: #374151;
+    --muted-foreground: #9ca3af;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #374151;
+    --input: #374151;
+  }
+
+ body {
+    background-color: var(--background);
+    font-family: 'Inter', sans-serif;
+    color: var(--foreground);
+    transition: background-color 0.3s, color 0.3s;
+  }
+/* Keep your light mode gradient, but use a solid color for dark mode */
+  .light body {
+      background: linear-gradient(to bottom right, #f9f7ff, #ede9fe, #ddd6fe);
+  }
+}
+@layer components {
+  /* Card styling that works for both themes */
+  .bg-card {
+    background: linear-gradient(to bottom right, #ffffffee, #faf5ffdd);
+    backdrop-filter: blur(12px);
+  }
+  .dark .bg-card {
+    background: linear-gradient(to bottom right, rgba(31, 41, 55, 0.8), rgba(55, 65, 81, 0.5));
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    color: var(--primary-foreground);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+
+  /* Outline buttons (social login) */
+  .btn-outline {
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .btn-outline:hover {
+    background: #f3f4f6;
+  }
+
+  /* Inputs */
+  input[type="email"],
+  input[type="password"] {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9999px; /* pill shape */
+    height: 3rem;
+    padding: 0 1.25rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    outline: none;
+  }
+}
